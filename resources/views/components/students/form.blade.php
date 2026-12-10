@@ -1,34 +1,36 @@
-@props(['student'])
+
+@php
+    $student = $student ?? new \App\Models\Student();
+@endphp
 
 <x-form-input
     name="name"
-    label="Full Name"
-    :value="$student->name"
+    label="Student Name"
+    :value="old('name', $student->name)"
 />
 
 <x-form-input
     name="email"
     label="Email"
     type="email"
-    :value="$student->email"
+    :value="old('email', $student->email)"
 />
 
 <x-form-input
     name="phone"
     label="Phone"
-    type="text"
-    :value="$student->phone"
+    :value="old('phone', $student->phone)"
 />
 
 <x-form-textarea
     name="address"
     label="Address"
-    :value="$student->address"
+    :value="old('address', $student->address)"
 />
 
 <x-form-input
     name="date_of_birth"
     label="Date of Birth"
     type="date"
-    :value="$student->date_of_birth?->format('Y-m-d')"
+    :value="old('date_of_birth', $student->date_of_birth)"
 />

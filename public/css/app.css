@@ -36,6 +36,27 @@ body {
     border-bottom: 2px solid #ffffff;
 }
 
+.navbar-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.navbar-links form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.navbar-links a,
+.navbar-links button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .container {
     flex: 1;
     width: 100%;
