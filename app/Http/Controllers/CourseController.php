@@ -18,6 +18,27 @@ class CourseController extends Controller
         return view('course.list', compact('courses'));
     }
 
+    // Search courses using AJAX
+    public function search(Request $request)
+    {
+        $search = $request->input('search', '');
+
+        $query = Course::query();
+
+        // Admin can search all courses.
+        // Regular users can search only their own courses.
+        if ($request->user()->role !== 'admin') {
+            $query->where('user_id', $request->user()->id);
+        }
+
+        $courses = $query
+            ->where('name', 'like', '%' . $search . '%')
+            ->latest()
+            ->get();
+
+        return response()->json($courses);
+    }
+
     public function create()
     {
         $course = new Course(['is_active' => true]);
