@@ -37,9 +37,10 @@ Route::middleware('auth')->group(function () {
     // Course CRUD routes
     Route::resource('courses', CourseController::class);
 
+    // Student data route (must be before resource route)
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
+
     // Student CRUD routes
     Route::resource('students', StudentController::class);
-    Route::get('/students/data', [StudentController::class, 'data'])
-    ->name('students.data');
-
 });
