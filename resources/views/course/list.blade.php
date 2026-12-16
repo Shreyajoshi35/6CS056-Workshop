@@ -1,7 +1,9 @@
 <x-layouts.app title="Courses">
 
-    <div class="w-full space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="w-full min-w-0 space-y-6">
+
+        {{-- Page Header --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 min-w-0">
             <div>
                 <h1 class="text-2xl font-bold text-gray-900">
                     Courses
@@ -18,11 +20,10 @@
             >
                 Create Course
             </a>
-
         </div>
 
         {{-- Course Search --}}
-        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-4 min-w-0">
 
             <label for="course-search" class="block text-sm font-medium text-gray-700 mb-2">
                 Search Courses
@@ -32,17 +33,17 @@
                 type="search"
                 id="course-search"
                 placeholder="Search by course name..."
-                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full min-w-0 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
 
         </div>
 
         {{-- Courses Table --}}
-        <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm min-w-0 overflow-hidden">
 
-            <div class="overflow-x-auto">
+            <div class="w-full overflow-x-auto">
 
-                <table class="w-full text-sm text-left">
+                <table class="w-full min-w-[650px] text-sm text-left">
 
                     <thead class="bg-gray-100 text-gray-700">
                         <tr>
@@ -125,8 +126,10 @@
 
     </div>
 
+    {{-- Search Functionality --}}
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+
             const searchInput = document.getElementById('course-search');
             const courseResults = document.getElementById('course-results');
 
@@ -135,6 +138,7 @@
 
             // Build a course table row
             function buildTableRow(course) {
+
                 const row = document.createElement('tr');
                 row.className = 'hover:bg-gray-50';
 
@@ -147,10 +151,13 @@
                 ];
 
                 values.forEach(value => {
+
                     const cell = document.createElement('td');
                     cell.className = 'px-4 py-3';
                     cell.textContent = value ?? '';
+
                     row.appendChild(cell);
+
                 });
 
                 // Actions
@@ -219,6 +226,7 @@
 
             // Search courses from the server
             async function searchCourses() {
+
                 const searchTerm = searchInput.value.trim();
 
                 if (searchController) {
@@ -232,6 +240,7 @@
                 });
 
                 try {
+
                     const response = await fetch(
                         `{{ route('courses.search') }}?${params.toString()}`,
                         {
@@ -251,6 +260,7 @@
                     courseResults.innerHTML = '';
 
                     if (courses.length === 0) {
+
                         const row = document.createElement('tr');
                         const cell = document.createElement('td');
 
@@ -269,21 +279,28 @@
                     });
 
                 } catch (error) {
+
                     if (error.name !== 'AbortError') {
+
                         console.error(error);
 
                         courseResults.innerHTML =
                             '<tr><td colspan="6" class="px-4 py-6 text-center text-red-600">Unable to load courses. Please try again.</td></tr>';
+
                     }
                 }
             }
 
             // Debounce search input
             searchInput.addEventListener('input', function () {
+
                 clearTimeout(debounceTimer);
 
                 debounceTimer = setTimeout(searchCourses, 300);
+
             });
+
         });
     </script>
+
 </x-layouts.app>
