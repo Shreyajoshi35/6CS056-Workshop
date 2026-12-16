@@ -1,51 +1,102 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
 
-    <p>
-        <a href="{{ route('students.create') }}" class="btn">
-            Create Student
-        </a>
-    </p>
+    <div class="w-full space-y-6">
 
-    {{-- Student Search --}}
-    <div style="margin-bottom: 20px;">
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search by name, email or phone..."
-            style="padding: 10px; width: 100%; max-width: 400px;"
-        >
-    </div>
+        {{-- Page Heading --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">
+                    Students
+                </h1>
 
-        <tbody id="student-table-body">
-            <tr>
-                <td colspan="5">Loading students...</td>
-            </tr>
-        </tbody>
-    </table>
+                <p class="mt-1 text-sm text-gray-500">
+                    Manage all registered students.
+                </p>
+            </div>
 
-    {{-- Pagination --}}
-    <div style="margin-top: 20px; display: flex; align-items: center; gap: 15px;">
-        <button type="button" id="student-previous" class="btn">
-            Previous
-        </button>
+            <a
+                href="{{ route('students.create') }}"
+                class="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 text-center"
+            >
+                Create Student
+            </a>
 
-        <span id="student-page">Page 1 of 1</span>
+        </div>
 
-        <button type="button" id="student-next" class="btn">
-            Next
-        </button>
+        {{-- Student Search --}}
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
+
+            <label for="student-search" class="block text-sm font-medium text-gray-700 mb-2">
+                Search Students
+            </label>
+
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search by name, email or phone..."
+                class="w-full max-w-md px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+
+        </div>
+
+        {{-- Students Table --}}
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-sm text-left">
+
+                    <thead class="bg-gray-100 text-gray-700">
+                        <tr>
+                            <th class="px-4 py-3 font-semibold">ID</th>
+                            <th class="px-4 py-3 font-semibold">Name</th>
+                            <th class="px-4 py-3 font-semibold">Email</th>
+                            <th class="px-4 py-3 font-semibold">Phone</th>
+                            <th class="px-4 py-3 font-semibold">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="student-table-body" class="divide-y divide-gray-200">
+                        <tr>
+                            <td colspan="5" class="px-4 py-6 text-center text-gray-500">
+                                Loading students...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {{-- Pagination --}}
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+
+            <span id="student-page" class="text-sm text-gray-600">
+                Page 1 of 1
+            </span>
+
+            <div class="flex items-center gap-3">
+
+                <button
+                    type="button"
+                    id="student-previous"
+                    class="bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    Previous
+                </button>
+
+                <button
+                    type="button"
+                    id="student-next"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    Next
+                </button>
+
+            </div>
+
+        </div>
+
     </div>
 
     <script>
@@ -70,25 +121,31 @@
 
             function buildStudentRow(student) {
                 const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
 
                 [student.id, student.name, student.email, student.phone]
                     .forEach(value => {
                         const cell = document.createElement('td');
+                        cell.className = 'px-4 py-3';
                         cell.textContent = value ?? '';
                         row.appendChild(cell);
                     });
 
                 const actionsCell = document.createElement('td');
+                actionsCell.className = 'px-4 py-3 whitespace-nowrap';
+
                 const actions = document.createElement('div');
-                actions.className = 'actions';
+                actions.className = 'flex items-center gap-3';
 
                 const viewLink = document.createElement('a');
                 viewLink.href = `/students/${student.id}`;
                 viewLink.textContent = 'View';
+                viewLink.className = 'text-blue-600 hover:text-blue-800';
 
                 const editLink = document.createElement('a');
                 editLink.href = `/students/${student.id}/edit`;
                 editLink.textContent = 'Edit';
+                editLink.className = 'text-green-600 hover:text-green-800';
 
                 actions.appendChild(viewLink);
                 actions.appendChild(editLink);
@@ -107,6 +164,7 @@
                     const cell = document.createElement('td');
 
                     cell.colSpan = 5;
+                    cell.className = 'px-4 py-6 text-center text-gray-500';
                     cell.textContent = 'No students found.';
 
                     row.appendChild(cell);
@@ -133,7 +191,7 @@
                 });
 
                 tableBody.innerHTML =
-                    '<tr><td colspan="5">Loading students...</td></tr>';
+                    '<tr><td colspan="5" class="px-4 py-6 text-center text-gray-500">Loading students...</td></tr>';
 
                 try {
                     const response = await fetch(
@@ -167,7 +225,7 @@
                         console.error(error);
 
                         tableBody.innerHTML =
-                            '<tr><td colspan="5">Unable to load students. Please try again.</td></tr>';
+                            '<tr><td colspan="5" class="px-4 py-6 text-center text-red-600">Unable to load students. Please try again.</td></tr>';
                     }
                 }
             }

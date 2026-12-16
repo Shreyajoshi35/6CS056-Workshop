@@ -1,58 +1,129 @@
 <x-layouts.app title="Courses">
-    <h1>Courses</h1>
 
-    <p>
-        <a href="{{ route('courses.create') }}" class="btn">
-            Create Course
-        </a>
-    </p>
+    <div class="w-full space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">
+                    Courses
+                </h1>
 
-    {{-- Course Search --}}
-    <div class="form-group">
-    <label for="course-search">Search Courses</label>
-    <input
-        type="search"
-        id="course-search"
-        placeholder="Search by course name..."
-    >
+                <p class="mt-1 text-sm text-gray-500">
+                    Manage all available courses.
+                </p>
+            </div>
+
+            <a
+                href="{{ route('courses.create') }}"
+                class="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 text-center"
+            >
+                Create Course
+            </a>
+
+        </div>
+
+        {{-- Course Search --}}
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
+
+            <label for="course-search" class="block text-sm font-medium text-gray-700 mb-2">
+                Search Courses
+            </label>
+
+            <input
+                type="search"
+                id="course-search"
+                placeholder="Search by course name..."
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+
+        </div>
+
+        {{-- Courses Table --}}
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-sm text-left">
+
+                    <thead class="bg-gray-100 text-gray-700">
+                        <tr>
+                            <th class="px-4 py-3 font-semibold">ID</th>
+                            <th class="px-4 py-3 font-semibold">Name</th>
+                            <th class="px-4 py-3 font-semibold">Duration</th>
+                            <th class="px-4 py-3 font-semibold">Fee</th>
+                            <th class="px-4 py-3 font-semibold">Status</th>
+                            <th class="px-4 py-3 font-semibold">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="course-results" class="divide-y divide-gray-200">
+
+                        @forelse ($courses as $course)
+
+                            <tr class="hover:bg-gray-50">
+
+                                <td class="px-4 py-3">{{ $course->id }}</td>
+
+                                <td class="px-4 py-3 font-medium text-gray-900">
+                                    {{ $course->name }}
+                                </td>
+
+                                <td class="px-4 py-3">
+                                    {{ $course->duration }} weeks
+                                </td>
+
+                                <td class="px-4 py-3">
+                                    {{ $course->fee }}
+                                </td>
+
+                                <td class="px-4 py-3">
+                                    {{ $course->is_active ? 'Active' : 'Inactive' }}
+                                </td>
+
+                                <td class="px-4 py-3 whitespace-nowrap">
+
+                                    <div class="flex items-center gap-3">
+
+                                        <a
+                                            href="{{ route('courses.show', $course) }}"
+                                            class="text-blue-600 hover:text-blue-800"
+                                        >
+                                            View
+                                        </a>
+
+                                        <a
+                                            href="{{ route('courses.edit', $course) }}"
+                                            class="text-green-600 hover:text-green-800"
+                                        >
+                                            Edit
+                                        </a>
+
+                                        <x-delete-form :action="route('courses.destroy', $course)" />
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        @empty
+
+                            <tr>
+                                <td colspan="6" class="px-4 py-6 text-center text-gray-500">
+                                    No courses found.
+                                </td>
+                            </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
     </div>
-
-    {{-- Courses Table --}}
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Duration</th>
-                <th>Fee</th>
-                <th>Status</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody id="course-results">
-            @forelse ($courses as $course)
-                <tr>
-                    <td>{{ $course->id }}</td>
-                    <td>{{ $course->name }}</td>
-                    <td>{{ $course->duration }} weeks</td>
-                    <td>{{ $course->fee }}</td>
-                    <td>{{ $course->is_active ? 'Active' : 'Inactive' }}</td>
-                    <td>
-                        <div class="actions">
-                            <a href="{{ route('courses.show', $course) }}">View</a>
-                            <a href="{{ route('courses.edit', $course) }}">Edit</a>
-                            <x-delete-form :action="route('courses.destroy', $course)" />
-                        </div>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="6">No courses found.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -65,6 +136,7 @@
             // Build a course table row
             function buildTableRow(course) {
                 const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
 
                 const values = [
                     course.id,
@@ -76,24 +148,29 @@
 
                 values.forEach(value => {
                     const cell = document.createElement('td');
+                    cell.className = 'px-4 py-3';
                     cell.textContent = value ?? '';
                     row.appendChild(cell);
                 });
 
                 // Actions
                 const actionsCell = document.createElement('td');
+                actionsCell.className = 'px-4 py-3 whitespace-nowrap';
+
                 const actions = document.createElement('div');
-                actions.className = 'actions';
+                actions.className = 'flex items-center gap-3';
 
                 // View link
                 const viewLink = document.createElement('a');
                 viewLink.href = `/courses/${course.id}`;
                 viewLink.textContent = 'View';
+                viewLink.className = 'text-blue-600 hover:text-blue-800';
 
                 // Edit link
                 const editLink = document.createElement('a');
                 editLink.href = `/courses/${course.id}/edit`;
                 editLink.textContent = 'Edit';
+                editLink.className = 'text-green-600 hover:text-green-800';
 
                 actions.appendChild(viewLink);
                 actions.appendChild(editLink);
@@ -102,7 +179,7 @@
                 const deleteForm = document.createElement('form');
                 deleteForm.method = 'POST';
                 deleteForm.action = `/courses/${course.id}`;
-                deleteForm.style.display = 'inline';
+                deleteForm.className = 'inline';
 
                 deleteForm.onsubmit = function () {
                     return confirm('Are you sure you want to delete this record?');
@@ -125,8 +202,8 @@
                 const deleteButton = document.createElement('button');
                 deleteButton.type = 'submit';
                 deleteButton.textContent = 'Delete';
-                deleteButton.className = 'btn';
-                deleteButton.style.background = '#dc2626';
+                deleteButton.className =
+                    'bg-red-600 text-white px-3 py-2 rounded-md hover:bg-red-700 cursor-pointer';
 
                 deleteForm.appendChild(csrfInput);
                 deleteForm.appendChild(methodInput);
@@ -178,6 +255,7 @@
                         const cell = document.createElement('td');
 
                         cell.colSpan = 6;
+                        cell.className = 'px-4 py-6 text-center text-gray-500';
                         cell.textContent = 'No courses found.';
 
                         row.appendChild(cell);
@@ -195,7 +273,7 @@
                         console.error(error);
 
                         courseResults.innerHTML =
-                            '<tr><td colspan="6">Unable to load courses. Please try again.</td></tr>';
+                            '<tr><td colspan="6" class="px-4 py-6 text-center text-red-600">Unable to load courses. Please try again.</td></tr>';
                     }
                 }
             }

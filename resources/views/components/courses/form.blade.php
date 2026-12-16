@@ -28,19 +28,23 @@
     :value="old('fee', $course->fee)"
 />
 
-<div class="form-group">
-    <label for="is_active">Status</label>
+<div class="w-full">
+    <label for="is_active" class="block text-sm font-medium text-gray-700 mb-2">
+        Status
+    </label>
 
-    <select name="is_active" id="is_active" required>
-        <option value="1" @selected(old('is_active', $course->is_active) == 1)>
-            Active
-        </option>
-        <option value="0" @selected(old('is_active', $course->is_active) == 0)>
-            Inactive
-        </option>
+    <select
+        name="is_active"
+        id="is_active"
+        required
+        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+        <option value="1" @selected(old('is_active', $course->is_active) == 1)>Active</option>
+        <option value="0" @selected(old('is_active', $course->is_active) == 0)>Inactive</option>
     </select>
 
     @error('is_active')
-        <p class="error">{{ $message }}</p>
+        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
     @enderror
+
 </div>
